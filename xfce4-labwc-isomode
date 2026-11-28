@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# Maintainer: joekamprad [joekamprad //a_t// endeavouros.com]
+# Community Edition: XFCE4 + labwc
+username="$1"
+userhome="/home/$username"
+
+if [ -z "$username" ] || [ ! -d "$userhome" ]; then
+    echo "Usage: $0 <username> (home directory must exist)" >&2
+    exit 1
+fi
+
+WORKDIR="$(mktemp -d)"
+SUDOERS_TMP="/etc/sudoers.d/99-pacman-temp-nopasswd"
+trap 'rm -rf "$WORKDIR"; rm -f "$SUDOERS_TMP"' EXIT
+
+# Fetch the user configuration and copy it to the new user's home
+git clone --depth 1 https://github.com/EndeavourOS-Community-Editions/xfce4-wayland-labwc "$WORKDIR/setup" || exit 1
+cp -aT "$WORKDIR/setup/xfce4/" "$userhome/"
+chown -R "$username:$username" "$userhome"
+
+# 1) Install repo packages from the list shipped in the same repo, as root via pacman
+grep -vE '^\s*(#|$)' "$WORKDIR/setup/xfce4-labwc-packages.list" | pacman -S --needed --noconfirm -
+
+# 2) Install only the AUR package via yay (makepkg must not run as root)
+# Temporary passwordless sudo for pacman, removed again right after the build
+umask 0227
+printf '%s ALL=(root) NOPASSWD: /usr/bin/pacman\n' "$username" > "$SUDOERS_TMP"
+umask 0022
+chown root:root "$SUDOERS_TMP"
+visudo -cf "$SUDOERS_TMP" || { rm -f "$SUDOERS_TMP"; exit 1; }
+
+echo "Installing openbox-arc-git via yay..."
+runuser -u "$username" -- env HOME="$userhome" \
+    yay -S --noconfirm --noprogressbar --needed \
+        --disable-download-timeout openbox-arc-git \
+    || echo "openbox-arc-git installation failed" >&2
+
+rm -f "$SUDOERS_TMP"
+
+# Show only Wayland sessions in LightDM and default to labwc
+mkdir -p /etc/lightdm/lightdm.conf.d
+cat > /etc/lightdm/lightdm.conf.d/50-wayland-only.conf << 'EOF'
+[LightDM]
+sessions-directory=/usr/share/wayland-sessions
+
+[Seat:*]
+greeter-session=lightdm-slick-greeter
+user-session=labwc
+EOF
+
+systemctl enable lightdm
