@@ -10,13 +10,12 @@ XFCE4 desktop on top of the [labwc](https://labwc.github.io/) Wayland compositor
 |------|-------------|
 | `xfce4/` | User configuration, copied to the new user's home directory |
 | `xfce4-labwc-packages.list` | Packages installed from the repositories |
-| `README.md` | This file |
 
 ## Installation
 
 ### From the ISO
 
-The Community Edition is installed through the installer's ISO mode script. It:
+The Community Edition is installed through the [installer's ISO mode script](https://github.com/EndeavourOS-Community-Editions). It:
 
 1. Clones this repository.
 2. Copies the contents of `xfce4/` to the new user's home directory.
@@ -53,8 +52,6 @@ sessions-directory=/usr/share/wayland-sessions
 greeter-session=lightdm-slick-greeter
 user-session=labwc
 ```
-
-The greeter itself still runs on X11, so `xorg-server` is pulled in as a dependency of `lightdm`.
 
 ## Notes
 
