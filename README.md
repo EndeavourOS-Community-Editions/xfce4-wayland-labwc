@@ -27,6 +27,7 @@ The Community Edition is installed through the [installer's ISO mode script](htt
 
 `yay`, `base-devel` and `git` are already present on the ISO before the script runs.
 
+
 ### Manual setup on an existing install
 
 ```bash
