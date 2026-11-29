@@ -21,6 +21,13 @@ chown -R "$username:$username" "$userhome"
 # 1) Install repo packages from the list shipped in the same repo, as root via pacman
 grep -vE '^\s*(#|$)' "$WORKDIR/setup/xfce4-labwc-packages.list" | pacman -S --needed --noconfirm -
 
+# Generate xfce4-desktop.xml with the default wallpaper for all common monitor names
+xfconf_dir="$userhome/.config/xfce4/xfconf/xfce-perchannel-xml"
+mkdir -p "$xfconf_dir"
+bash "$WORKDIR/setup/generate-xfce4-desktop-xml" --monster \
+    --wall=/usr/share/endeavouros/backgrounds/endeavouros-wallpaper.png \
+    "$xfconf_dir/xfce4-desktop.xml"
+
 # 2) Install only the AUR package via yay (makepkg must not run as root)
 # Temporary passwordless sudo for pacman, removed again right after the build
 umask 0227
@@ -36,13 +43,6 @@ runuser -u "$username" -- env HOME="$userhome" \
     || echo "openbox-arc-git installation failed" >&2
 
 rm -f "$SUDOERS_TMP"
-
-# Generate xfce4-desktop.xml with the default wallpaper for all common monitor names
-xfconf_dir="$userhome/.config/xfce4/xfconf/xfce-perchannel-xml"
-mkdir -p "$xfconf_dir"
-bash "$WORKDIR/setup/generate-xfce4-desktop-xml" --monster \
-    --wall=/usr/share/endeavouros/backgrounds/endeavouros-wallpaper.png \
-    "$xfconf_dir/xfce4-desktop.xml"
 
 # Show only Wayland sessions in LightDM and preselect the XFCE Wayland session
 mkdir -p /etc/lightdm/lightdm.conf.d
