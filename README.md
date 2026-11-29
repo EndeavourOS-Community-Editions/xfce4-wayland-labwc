@@ -57,7 +57,7 @@ user-session=xfce-wayland
 ## Notes
 
 - X11 applications run through `xorg-xwayland`.
-- `openbox-arc-git` is built from the AUR during installation, so network access is required.
+- `openbox-arc-git` is built from the AUR during installation.
 
 ## Feedback and support
 
