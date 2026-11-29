@@ -51,7 +51,7 @@ sessions-directory=/usr/share/wayland-sessions
 
 [Seat:*]
 greeter-session=lightdm-slick-greeter
-user-session=labwc
+user-session=xfce-wayland
 ```
 
 ## Notes
