@@ -37,6 +37,13 @@ runuser -u "$username" -- env HOME="$userhome" \
 
 rm -f "$SUDOERS_TMP"
 
+# Generate xfce4-desktop.xml with the default wallpaper for all common monitor names
+xfconf_dir="$userhome/.config/xfce4/xfconf/xfce-perchannel-xml"
+mkdir -p "$xfconf_dir"
+bash "$WORKDIR/setup/tools/generate-xfce4-desktop-xml" --monster \
+    --wall=/usr/share/endeavouros/backgrounds/endeavouros-wallpaper.png \
+    "$xfconf_dir/xfce4-desktop.xml"
+
 # Show only Wayland sessions in LightDM and preselect the XFCE Wayland session
 mkdir -p /etc/lightdm/lightdm.conf.d
 cat > /etc/lightdm/lightdm.conf.d/50-wayland-only.conf << 'EOF'
