@@ -10,6 +10,7 @@ XFCE4 desktop on top of the [labwc](https://labwc.github.io/) Wayland compositor
 |------|-------------|
 | `xfce4/` | User configuration, copied to the new user's home directory |
 | `xfce4-labwc-packages.list` | Packages installed from the repositories |
+| `generate-xfce4-desktop-xml` | Generates `xfce4-desktop.xml` with the default wallpaper during installation |
 
 ## Installation
 
