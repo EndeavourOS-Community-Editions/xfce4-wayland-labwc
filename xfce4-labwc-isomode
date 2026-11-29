@@ -37,7 +37,7 @@ runuser -u "$username" -- env HOME="$userhome" \
 
 rm -f "$SUDOERS_TMP"
 
-# Show only Wayland sessions in LightDM and default to labwc
+# Show only Wayland sessions in LightDM and preselect the XFCE Wayland session
 mkdir -p /etc/lightdm/lightdm.conf.d
 cat > /etc/lightdm/lightdm.conf.d/50-wayland-only.conf << 'EOF'
 [LightDM]
@@ -45,7 +45,7 @@ sessions-directory=/usr/share/wayland-sessions
 
 [Seat:*]
 greeter-session=lightdm-slick-greeter
-user-session=labwc
+user-session=xfce-wayland
 EOF
 
 systemctl enable lightdm
